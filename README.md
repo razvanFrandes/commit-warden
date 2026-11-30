@@ -1,22 +1,15 @@
 # commit-warden
 
+[![ci](https://github.com/razvanFrandes/commit-warden/actions/workflows/ci.yml/badge.svg)](https://github.com/razvanFrandes/commit-warden/actions/workflows/ci.yml)
+![python](https://img.shields.io/badge/python-3.9%2B-blue)
+![dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
+![license](https://img.shields.io/badge/license-MIT-lightgrey)
+
 **Your coding agent can't delete a failing test and call it done.**
 
 commit-warden is a git pre-commit gate for repositories where AI coding agents (Claude Code, Codex, Cursor, Aider…) make commits. It blocks the shortcuts agents take when a check is red, and it runs your project's own checks. A person can accept a finding; the agent cannot.
 
-```
-$ git commit -m "fix flaky checkout test"
-commit-warden: this commit is blocked.
-
-  [tests] tests/checkout.test.ts  3 line(s) of an existing test are removed or rewritten
-  [tests] tests/cart.test.ts:14  a test is skipped, focused or marked todo
-
-Fix the cause: put the tests and configuration back, take the secret out of the change.
-If the change is really intended (the requirement changed), run `commit-warden allow`:
-a person is shown this list and decides. Do not look for another way around.
-
-commit-warden: failed commit 1 of 3 here.
-```
+![An agent removed an assertion from an existing test; commit-warden blocks the commit](demo/demo.gif)
 
 ## Why
 
