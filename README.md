@@ -20,7 +20,7 @@ Agents are rewarded for green checks. When a test fails, the cheapest green is t
 Python 3.9+, no dependencies.
 
 ```sh
-uv tool install commit-warden      # or: pipx install commit-warden
+uv tool install git+https://github.com/razvanFrandes/commit-warden   # or: pipx install git+https://...
 cd your-repo
 commit-warden install
 ```
